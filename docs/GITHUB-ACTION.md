@@ -73,11 +73,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false  # required: see "Security model"
-      - uses: vedantnimbarte/Wingman@v0.5.0  # pin a tag or, better, a commit SHA
+      - uses: vedantnimbarte/Wingman@v0.6.0  # pin a tag or, better, a commit SHA
         with:
           provider-key: ${{ secrets.ANTHROPIC_API_KEY }}
           model: anthropic/claude-opus-4-7
-          wingman-version: v0.5.0
+          wingman-version: v0.6.0
 ```
 
 Only want reviews? Drop the `issue_comment`/`issues` triggers and set

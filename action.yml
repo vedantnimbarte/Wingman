@@ -28,7 +28,7 @@ inputs:
     description: Sets [tokens].max_usd_per_session. Headless runs only WARN when it is crossed; use the job's timeout-minutes as the hard stop.
     default: ""
   wingman-version:
-    description: Release tag to install, e.g. v0.5.0. Empty installs the latest release.
+    description: Release tag to install, e.g. v0.6.0. Empty installs the latest release.
     default: ""
   allowed-associations:
     description: Comma-separated author_association values allowed to trigger the action.

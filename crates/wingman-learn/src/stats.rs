@@ -634,7 +634,7 @@ impl RoutingStat {
     /// rather than counted as a pass; `None` when nothing is decided yet.
     pub fn durable_rate(&self) -> Option<f32> {
         let decided = self.held + self.reverted;
-        (decided > 0).then(|| self.held as f32 / decided as f32)
+        (decided > 0).then_some(self.held as f32 / decided as f32)
     }
 }
 

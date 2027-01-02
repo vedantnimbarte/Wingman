@@ -134,7 +134,7 @@ impl Provider for AnthropicProvider {
         }
 
         let bytes = response.bytes_stream();
-        let mut events = bytes.eventsource();
+        let mut events = crate::sse::strip_bom(bytes).eventsource();
 
         // Per-content-block accumulator state.
         #[derive(Default)]

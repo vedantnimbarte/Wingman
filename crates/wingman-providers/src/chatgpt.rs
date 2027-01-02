@@ -91,7 +91,7 @@ impl Provider for ChatGptProvider {
         }
 
         let bytes = response.bytes_stream();
-        let mut events = bytes.eventsource();
+        let mut events = crate::sse::strip_bom(bytes).eventsource();
 
         // Accumulator for streaming function-call arguments, keyed by output_index.
         #[derive(Default)]

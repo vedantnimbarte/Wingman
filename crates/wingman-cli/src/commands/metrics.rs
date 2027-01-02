@@ -173,7 +173,7 @@ pub fn percentile(sorted: &[u64], p: f64) -> Option<u64> {
 
 /// `n / d`, or `None` rather than a NaN or a confident zero when `d` is 0.
 pub fn ratio(n: f64, d: u32) -> Option<f64> {
-    (d > 0).then(|| n / d as f64)
+    (d > 0).then_some(n / d as f64)
 }
 
 /// The human summary, shared by `wingman metrics` and `wingman knows`.

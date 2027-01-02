@@ -195,7 +195,7 @@ impl Provider for WatsonxProvider {
         }
 
         let bytes = response.bytes_stream();
-        let mut events = bytes.eventsource();
+        let mut events = crate::sse::strip_bom(bytes).eventsource();
 
         // Watsonx streams OpenAI-shape `choices[0].delta` chunks, so the
         // same accumulator pattern as `openai_compat` works.

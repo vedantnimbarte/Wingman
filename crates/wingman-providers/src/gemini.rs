@@ -310,7 +310,7 @@ impl Provider for GeminiProvider {
         }
 
         let bytes = response.bytes_stream();
-        let mut events = bytes.eventsource();
+        let mut events = crate::sse::strip_bom(bytes).eventsource();
         let mut next_tool_idx = 0u32;
 
         let stream = async_stream::try_stream! {
