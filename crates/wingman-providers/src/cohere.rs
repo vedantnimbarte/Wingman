@@ -99,7 +99,7 @@ impl Provider for CohereProvider {
         }
 
         let bytes = response.bytes_stream();
-        let mut events = bytes.eventsource();
+        let mut events = crate::sse::strip_bom(bytes).eventsource();
 
         // Per-tool-call accumulator keyed by streamed `index`.
         #[derive(Default)]

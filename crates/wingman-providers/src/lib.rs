@@ -15,6 +15,7 @@ pub mod gemini;
 pub mod openai_compat;
 pub mod probe;
 mod retry;
+mod sse;
 pub mod watsonx;
 
 pub use anthropic::AnthropicProvider;

@@ -101,6 +101,7 @@ Each of these is an `[advisories].ignore` entry in `.cargo/audit.toml`.
 | RUSTSEC-2024-0436 | `paste` 1.0.15 | Unmaintained proc-macro, pulled transitively by `tokenizers` → `fastembed`. No first-party code touches it. | `fastembed`/`tokenizers` drop it upstream. |
 | RUSTSEC-2026-0002, RUSTSEC-2026-0253 | `lru` 0.12.5 | Two unsoundness advisories (`IterMut` stacked-borrows; panic safety in `pop()`). Pinned by `ratatui` 0.29.0 for its internal line-wrap cache; we never call `lru` directly. | `ratatui` bumps its `lru` dependency. |
 | RUSTSEC-2026-0192 | `ttf-parser` 0.25.1 | Unmaintained font parser, reached only through `pdf-extract` (glyph-to-character mapping during text extraction). No first-party code touches it. | `pdf-extract` moves to a maintained parser, or the `pdf` feature is dropped. |
+| RUSTSEC-2026-0733 | `eventsource-stream` 0.2.3 | Panics when a stream starts with a UTF-8 byte order mark. `wingman-providers` strips the mark before the parser (`sse::strip_bom`) everywhere it is used. | A patched `eventsource-stream` is released; then drop the helper too. |
 
 ## Policy
 

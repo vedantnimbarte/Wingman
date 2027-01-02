@@ -26,4 +26,10 @@ ignore = [
     # because it arrived with the `pdf` feature and should not appear
     # unexplained.
     "RUSTSEC-2026-0192",
+
+    # eventsource-stream 0.2.3 — panics when a stream starts with a UTF-8 byte
+    # order mark; no fixed release. wingman-providers strips the mark first
+    # (`sse::strip_bom`), at every place the parser is used. Drop this and the
+    # helper when a patched release ships.
+    "RUSTSEC-2026-0733",
 ]
